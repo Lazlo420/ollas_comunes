@@ -1,8 +1,3 @@
-# Datos (pesados / binarios) -- publicar aparte en Zenodo o similar,
-# o usar Git LFS si de verdad se quieren versionar en este repo.
-data/raw/
-data/processed/
-
 # Jupyter
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
