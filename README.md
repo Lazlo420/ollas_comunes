@@ -9,7 +9,9 @@ data/
   raw/                        # Insumos originales, sin tocar
     Mankachay 16_01_2024_original.xlsx   # Registro MIDIS de ollas comunes
     ollas_lima.csv                        # Ollas filtradas para Lima
-    Manzanas/                             # Shapefile de manzanas (NSE por manzana)
+    Manzanas/                             # Shapefile de manzanas (NSE por manzana) -- NO incluido en el repo:
+                                           # dato comprado a NaviSystems, licencia no permite redistribución.
+                                           # Solicitar acceso directamente si se necesita re-correr desde cero.
     zonas_vivienda_lima_metropolitana/    # Shapefile de acceso a agua/luz
   processed/                  # Generado por los notebooks (no versionar en git, ver .gitignore)
     Producto/                 # Hexágonos con variables, clusters oficiales, ollas
@@ -22,6 +24,10 @@ notebooks/
 ```
 
 ## Cómo correr
+
+```
+pip install -r requirements.txt   # Python: ver python_version.txt
+```
 
 1. `01_datos_vulnerabilidad_clustering.ipynb` de principio a fin (requiere internet: descarga límites distritales de Nominatim y datos poblacionales de HDX). Exporta a `data/processed/Producto/`.
 2. `02_cobertura_mclp.ipynb`, que lee lo que exportó el paso 1. Al final exporta `gdf_filtered`/`ollas_in` por distrito a `data/processed/Experimento/`.
@@ -58,3 +64,5 @@ Ambos notebooks asumen que se ejecutan con `notebooks/` como directorio de traba
 ## Dependencias
 
 `geopandas`, `pandas`, `numpy`, `scikit-learn`, `ortools`, `urbanpy`, `h3`, `matplotlib`, `scipy`, `requests`.
+
+Versiones exactas congeladas del entorno que produjo las corridas del paper: ver `requirements.txt` y `python_version.txt` (generados con `pip freeze` desde el entorno `UP_mich`).
