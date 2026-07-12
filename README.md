@@ -21,6 +21,7 @@ notebooks/
   01_datos_vulnerabilidad_clustering.ipynb        # Stages 1-3: datos, índice de vulnerabilidad, clustering
   02_cobertura_mclp.ipynb                         # Stages 4-5: cobertura existente + MCLP
   03_experimento_ponderado_vs_no_ponderado.ipynb  # Pregunta #16 (experimento clave): tabla + mapas, standalone
+  04_sensibilidad_robustez.ipynb                  # Checks de robustez: sensibilidad de d_max, de pesos de w_i, y k=5 en Villa
 ```
 
 ## Cómo correr
@@ -32,8 +33,9 @@ pip install -r requirements.txt   # Python: ver python_version.txt
 1. `01_datos_vulnerabilidad_clustering.ipynb` de principio a fin (requiere internet: descarga límites distritales de Nominatim y datos poblacionales de HDX). Exporta a `data/processed/Producto/`.
 2. `02_cobertura_mclp.ipynb`, que lee lo que exportó el paso 1. Al final exporta `gdf_filtered`/`ollas_in` por distrito a `data/processed/Experimento/`.
 3. `03_experimento_ponderado_vs_no_ponderado.ipynb` (opcional, standalone) — solo necesita lo que exportó el paso 2, no repite el pipeline completo.
+4. `04_sensibilidad_robustez.ipynb` (opcional, standalone) — igual que el paso 3, solo lee lo que exportó el paso 2.
 
-Ambos notebooks asumen que se ejecutan con `notebooks/` como directorio de trabajo (rutas relativas `../data/...`).
+Todos los notebooks asumen que se ejecutan con `notebooks/` como directorio de trabajo (rutas relativas `../data/...`).
 
 ## Metodología (resumen)
 
@@ -52,6 +54,7 @@ Ambos notebooks asumen que se ejecutan con `notebooks/` como directorio de traba
 - Distancias vectorizadas en el MCLP (antes: doble for-loop en Python).
 - Código para curva de cobertura marginal (p=1...15) y para el experimento clave ponderado vs. no ponderado — listo, falta correrlo con datos reales.
 - % de ollas georreferenciadas por distrito: Independencia 90.7%, Carabayllo 88.5%, Villa El Salvador 100%.
+- Checks de robustez (`04_sensibilidad_robustez.ipynb`): sensibilidad de `d_max` (200/400/600m) — el patrón central (ponderado cubre más del cluster extremo que no ponderado) se sostiene en los 3 distritos y los 3 radios; k=5 en Villa — el cluster High se mantiene agrupado (Jaccard 0.938 contra k=3), no se dispersa. Ambos quedan como robustez confirmada.
 
 ### Pendiente — requiere validacion teorica
 - Fuente exacta de la clasificación SES por manzana (columna `NSE16`, probable APEIM, sin confirmar).
@@ -59,7 +62,7 @@ Ambos notebooks asumen que se ejecutan con `notebooks/` como directorio de traba
 - Radio de servicio (`d_max=200m`): justificar el valor; nota de limitación pendiente sobre distancia euclidiana vs. pendiente/red en Independencia (laderas).
 - Simulación jerárquica de cobertura con anillos H3 (Stage 4 del borrador): nunca se implementó — decidir si se construye o se reescribe el texto para reflejar el radio fijo simple que sí existe.
 - Definición exacta de "demanda" por hexágono.
-- Sensibilidad del esquema de pesos iguales en el índice compuesto (o mover a limitaciones si no se hace).
+- **Sensibilidad de pesos del índice w_i (`04_sensibilidad_robustez.ipynb`): resultado mixto, no reportar como "estable" sin matiz.** El índice continuo w_i es robusto a excluir cualquier componente (correlación 0.82–1.0 con el original), así que el MCLP no se mueve mucho. Pero la clusterización discreta de 3 niveles (Tabla 2) sí es sensible a qué componente se excluye, sobre todo en Carabayllo (ARI hasta 0.116 contra el cluster oficial). Falta decidir cómo se redacta esto en Limitaciones.
 
 ## Dependencias
 
