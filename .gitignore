@@ -16,3 +16,7 @@ Thumbs.db
 
 # LibreOffice/Word locks
 .~lock.*#
+
+# Datos comprados a NaviSystems (NSE por manzana) -- NO publicar, licencia no
+# permite redistribucion. Ver mensaje de Michelle 7/7/2026.
+data/raw/Manzanas/
